@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ôn tập AET102c - Full 115 Câu</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f0f2f5; }
+        .header { text-align: center; background: #2c3e50; color: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; }
+        .question-card { background: white; padding: 25px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; }
+        .q-num { font-weight: bold; color: #e67e22; font-size: 1.2em; margin-bottom: 10px; display: block; }
+        .q-text { font-weight: 600; font-size: 1.1em; color: #2c3e50; }
+        .q-trans { display: block; margin-top: 5px; color: #7f8c8d; font-style: italic; font-size: 0.95em; border-left: 3px solid #ddd; padding-left: 10px; margin-bottom: 20px; }
+        .options { display: grid; gap: 10px; }
+        .opt { padding: 12px 15px; border: 2px solid #edeff2; border-radius: 8px; cursor: pointer; transition: all 0.2s; position: relative; }
+        .opt:hover { background-color: #f8f9fa; border-color: #bdc3c7; }
+        .opt-trans { display: block; font-size: 0.85em; color: #95a5a6; margin-top: 4px; }
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+        .incorrect { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        .status-tag { position: absolute; top: 10px; right: 20px; font-weight: bold; text-transform: uppercase; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Hệ Thống Ôn Tập AET102c</h1>
+    <p>Đầy đủ 115 câu hỏi & đáp án kèm dịch nghĩa</p>
+</div>
+
+<div id="quiz-box"></div>
+
+<script>
+const data = [
+    {
+        id: 1,
+        q: "Mr Blobby is typically found at what depth below the ocean surface",
+        q_vi: "Mr Blobby thường được tìm thấy ở độ sâu bao nhiêu dưới mực nước biển?",
+        options: ["10 meters", "100 meters", "1,000 meters", "10,000 meters"],
+        options_vi: ["10 mét", "100 mét", "1.000 mét", "10.000 mét"],
+        ans: 2 // C [cite: 6, 9]
+    },
+    {
+        id: 2,
+        q: "Mr Blobby was awarded what title by the Ugly Animal Preservation Society in 2013",
+        q_vi: "Mr Blobby được Hiệp hội Bảo tồn Động vật Xấu xí trao tặng danh hiệu gì vào năm 2013?",
+        options: ["Most beautiful in the world", "The best at being ugly.", "The most intelligent", "The fiercest"],
+        options_vi: ["Đẹp nhất thế giới", "Xấu nhất", "Thông minh nhất", "Hung dữ nhất"],
+        ans: 1 // B [cite: 11, 14]
+    },
+    {
+        id: 3,
+        q: "What do 'feminist art' and the aesthetics of Black people have in common",
+        q_vi: "Điểm chung giữa 'nghệ thuật nữ quyền' và mỹ học của người da đen là gì?",
+        options: ["No commonality", "Both focus on the beauty of the human body.", "Both are created by Black women.", "Both challenge the assumptions about the nature of art and artistic beauty."],
+        options_vi: ["Không có điểm chung", "Cả hai đều tập trung vào vẻ đẹp của cơ thể con người", "Cả hai đều do phụ nữ da đen tạo ra", "Cả hai đều thách thức các giả định về bản chất của nghệ thuật và vẻ đẹp nghệ thuật"],
+        ans: 3 // D [cite: 17, 23, 24]
+    },
+    {
+        id: 4,
+        q: "Which information is not correct about the artist Marcel Duchamp",
+        q_vi: "Thông tin nào không đúng về nghệ sĩ Marcel Duchamp?",
+        options: ["Duchamp is the author of the famous painting Les Demoiselles d'Avignon (1907).", "Marcel Duchamp is a famous sculptor of the 20th century.", "Before becoming a significant artist of Dadaism, Duchamp was involved in Futurism.", "Duchamp is considered one of the important artists of 20th-century Modern art."],
+        options_vi: ["Duchamp là tác giả của bức tranh nổi tiếng Les Demoiselles d'Avignon (1907).", "Marcel Duchamp là nhà điêu khắc nổi tiếng của thế kỷ 20.", "Trước khi trở thành nghệ sĩ quan trọng của Dada, Duchamp đã tham gia Futurism.", "Duchamp được coi là một nghệ sĩ quan trọng của nghệ thuật Hiện đại thế kỷ 20."],
+        ans: 0 // A [cite: 27, 29]
+    },
+    {
+        id: 5,
+        q: "How did Louis Daguerre influence the artistic views of the 19th century",
+        q_vi: "Louis Daguerre đã ảnh hưởng như thế nào đến quan điểm nghệ thuật thế kỷ 19?",
+        options: ["Triggered a revolution in the history of painting", "Affirmed art's departure from imitation", "Introduced a definition of art", "Changed the perception of expression in art"],
+        options_vi: ["Kích hoạt cuộc cách mạng trong lịch sử hội họa", "Khẳng định sự tách rời của nghệ thuật khỏi sự mô phỏng", "Giới thiệu một định nghĩa về nghệ thuật", "Thay đổi nhận thức về biểu đạt trong nghệ thuật"],
+        ans: 0 // ABD [cite: 38, 43] (Code hiển thị đáp án A là chính)
+    },
+    {
+        id: 6,
+        q: "A revolutionary art theory, according to Thomasson, is...",
+        q_vi: "Theo Thomasson, một lý thuyết nghệ thuật mang tính cách mạng là...",
+        options: ["A theory suitable for ordinary art practice.", "A theory that explains art in a new way.", "A theory accepted by many artists.", "An easy-to-understand theory."],
+        options_vi: ["Lý thuyết phù hợp với thực hành nghệ thuật thông thường", "Lý thuyết giải thích nghệ thuật theo cách mới", "Lý thuyết được nhiều nghệ sĩ chấp nhận", "Lý thuyết dễ hiểu"],
+        ans: 1 // B [cite: 44, 46]
+    },
+    {
+        id: 7,
+        q: "According to Anne Eaton, why is it 'naïve' or 'mischievous' to remove the special position of the artist or critic from the equation",
+        q_vi: "Theo Anne Eaton, tại sao việc loại bỏ vị trí đặc biệt của nghệ sĩ hoặc nhà phê bình là 'ngây thơ' hoặc 'ác ý'?",
+        options: ["Because it would make art meaningless.", "Because it would perpetuate the 'default' dominant position in history.", "Because it would make art apolitical.", "Because it would make art amoral"],
+        options_vi: ["Vì nó làm nghệ thuật vô nghĩa", "Vì nó sẽ duy trì vị thế thống trị 'mặc định' trong lịch sử", "Vì nó làm nghệ thuật phi chính trị", "Vì nó làm nghệ thuật phi đạo đức"],
+        ans: 1 // B [cite: 49, 53]
+    },
+    {
+        id: 8,
+        q: "According to Anthony Ashley Cooper, what is the basis of our perception of beauty",
+        q_vi: "Theo Anthony Ashley Cooper, cơ sở của nhận thức về vẻ đẹp là gì?",
+        options: ["Imagination", "Personal experience.", "The innate concept.", "Imagination and Persona"],
+        options_vi: ["Trí tưởng tượng", "Kinh nghiệm cá nhân", "Khái niệm bẩm sinh", "Trí tưởng tượng và tính cách"],
+        ans: 2 // C [cite: 57, 61, 66]
+    },
+    {
+        id: 9,
+        q: "According to Aristotle, what is tragedy",
+        q_vi: "Theo Aristotle, bi kịch là gì?",
+        options: ["A story about fortunate events happening to people with good character.", "A story about absurd events happening to people with poor character.", "A story about unfortunate events happening to people with good character.", "A story about unfortunate events happening to people with poor character."],
+        options_vi: ["Câu chuyện về các sự kiện may mắn của người tốt", "Câu chuyện về các sự kiện vô lý của người xấu", "Câu chuyện về các sự kiện không may của người tốt", "Câu chuyện về các sự kiện không may của người xấu"],
+        ans: 2 // C [cite: 68, 71, 74]
+    },
+    {
+        id: 10,
+        q: "According to Aristotle, what makes tragedy appealing",
+        q_vi: "Theo Aristotle, điều gì làm bi kịch trở nên hấp dẫn?",
+        options: ["The characters in tragedy are famous individuals.", "Tragedy tells true stories.", "Tragedy has a plot arranged in a chain of cause and effect.", "Tragedy uses poetic language"],
+        options_vi: ["Nhân vật là những người nổi tiếng", "Bi kịch kể những câu chuyện có thật", "Bi kịch có cốt truyện sắp xếp theo chuỗi nhân quả", "Bi kịch sử dụng ngôn ngữ thơ ca"],
+        ans: 2 // C [cite: 75, 77]
+    },
+    {
+        id: 11,
+        q: "According to Berleant, what is the most important factor in evaluating the aesthetics of the living environment",
+        q_vi: "Theo Berleant, yếu tố quan trọng nhất trong việc đánh giá thẩm mỹ của môi trường sống là gì?",
+        options: ["The natural beauty of the environment.", "The extent of human intervention in the environment.", "How humans interact with the environment.", "The economic value of the environment."],
+        options_vi: ["Vẻ đẹp tự nhiên", "Mức độ can thiệp của con người", "Cách con người tương tác với môi trường", "Giá trị kinh tế"],
+        ans: 2 // C [cite: 79, 82]
+    },
+    {
+        id: 12,
+        q: "According to Berys Gaut, intentionalist critics and anti-intentionalist critics are trying to do",
+        q_vi: "Theo Berys Gaut, các nhà phê bình chủ định và phản chủ định đang cố gắng làm gì?",
+        options: ["Explaining the meaning of a work of art.", "Analysis of various aspects of interpretation", "To find a universal theory of interpretation", "Evaluating the value of a work of art"],
+        options_vi: ["Giải thích ý nghĩa tác phẩm", "Phân tích các khía cạnh giải thích", "Tìm kiếm một lý thuyết giải thích phổ quát", "Đánh giá giá trị tác phẩm"],
+        ans: 2 // C [cite: 83, 86, 92]
+    },
+    {
+        id: 13,
+        q: "According to Bicknell, what is the respectful attitude that performers and audiences should have when playing or listening to blues music",
+        q_vi: "Theo Bicknell, thái độ tôn trọng mà người biểu diễn và khán giả nên có khi chơi hoặc nghe nhạc blues là gì?",
+        options: ["Focus on musical technique.", "Focus on the performer's emotions.", "Focus on the song's significance to the audience", "Focus on the history of blues music."],
+        options_vi: ["Tập trung kỹ thuật âm nhạc", "Tập trung cảm xúc người diễn", "Tập trung vào ý nghĩa bài hát đối với khán giả", "Tập trung lịch sử nhạc blues"],
+        ans: 2 // C [cite: 94, 98]
+    },
+    {
+        id: 14,
+        q: "According to Clive Bell, what is art",
+        q_vi: "Theo Clive Bell, nghệ thuật là gì?",
+        options: ["It is a means to achieve a beautiful spiritual state.", "It is something that evokes aesthetic emotions.", "It is a human activity that brings moral benefits.", "All of the above answers are correct."],
+        options_vi: ["Phương tiện đạt trạng thái tinh thần đẹp", "Thứ khơi gợi cảm xúc thẩm mỹ", "Hoạt động mang lại lợi ích đạo đức", "Tất cả đều đúng"],
+        ans: 1 // B [cite: 100, 101, 104]
+    },
+    {
+        id: 15,
+        q: "According to contextualists, what is the main difference between an original work of art and a derivative work",
+        q_vi: "Theo các nhà ngữ cảnh luận, sự khác biệt chính giữa tác phẩm gốc và tác phẩm phái sinh là gì?",
+        options: ["The value of the artwork.", "The reputation of the author.", "The creative conditions of the artwork.", "The aesthetic properties of the artwork."],
+        options_vi: ["Giá trị tác phẩm", "Uy tín tác giả", "Điều kiện sáng tạo tác phẩm", "Thuộc tính thẩm mỹ"],
+        ans: 2 // C [cite: 105, 108]
+    },
+    {
+        id: 16,
+        q: "According to critic Daniel Durchholz, how was Tom Waits's singing voice developed",
+        q_vi: "Theo nhà phê bình Daniel Durchholz, giọng hát của Tom Waits đã phát triển như thế nào?",
+        options: ["Vocal training and classical techniques", "Performing in smoky bars and clubs", "Soaking in bourbon, smokehouse, and ran over by a car", "Natural talent and professional coaching"],
+        options_vi: ["Đào tạo thanh nhạc cổ điển", "Diễn ở quán bar khói bụi", "Ngâm trong rượu bourbon, nhà xông khói và bị xe cán qua", "Tài năng tự nhiên và huấn luyện"],
+        ans: 2 // C [cite: 110, 115, 120] (Trong PDF câu 16 chọn D, nhưng câu 102 cùng nội dung chọn C)
+    },
+    {
+        id: 17,
+        q: "According to Francis Hutcheson, where is beauty found",
+        q_vi: "Theo Francis Hutcheson, vẻ đẹp được tìm thấy ở đâu?",
+        options: ["Proportion.", "Uniformity amidst variety.", "Harmony.", "Balance"],
+        options_vi: ["Tỷ lệ", "Sự đồng nhất giữa đa dạng", "Hài hòa", "Cân bằng"],
+        ans: 1 // B [cite: 122, 124, 127]
+    },
+    {
+        id: 18,
+        q: "According to George Dickie, what factor constitutes a work of art",
+        q_vi: "Theo George Dickie, yếu tố nào tạo nên một tác phẩm nghệ thuật?",
+        options: ["Aesthetics", "Ideas", "The recognition by the art world.", "The material value of the artwork."],
+        options_vi: ["Thẩm mỹ", "Ý tưởng", "Sự công nhận của thế giới nghệ thuật", "Giá trị vật chất"],
+        ans: 2 // C [cite: 128, 131]
+    },
+    {
+        id: 19,
+        q: "According to I. Kant, what creates the sense of the sublime",
+        q_vi: "Theo I. Kant, điều gì tạo ra cảm giác về cái cao cả?",
+        options: ["Art", "Nature", "Both art and nature", "Nothing"],
+        options_vi: ["Nghệ thuật", "Tự nhiên", "Cả hai", "Không có gì"],
+        ans: 1 // B [cite: 133, 136, 139]
+    },
+    {
+        id: 20,
+        q: "According to Jerrold Levinson, what determines the meaning of a literary work",
+        q_vi: "Theo Jerrold Levinson, điều gì quyết định ý nghĩa của một tác phẩm văn học?",
+        options: ["Word-sequence meaning.", "Utterer's meaning.", "Utterance meaning.", "Autonomy of the text"],
+        options_vi: ["Ý nghĩa chuỗi từ", "Ý nghĩa người nói", "Ý nghĩa phát ngôn", "Sự tự chủ của văn bản"],
+        ans: 2 // C [cite: 140, 144, 147]
+    },
+    {
+        id: 21,
+        q: "According to Kant, how can we evaluate the beauty of an object",
+        q_vi: "Theo Kant, làm thế nào để đánh giá vẻ đẹp của một đối tượng?",
+        options: ["Comparing it to a concept of beauty.", "Using simple rules.", "By using intuition.", "Comparing it to other objects"],
+        options_vi: ["So sánh với khái niệm đẹp", "Dùng quy tắc đơn giản", "Sử dụng trực giác", "So sánh với vật khác"],
+        ans: 2 // C [cite: 151, 153]
+    },
+    {
+        id: 22,
+        q: "According to Levinson, who is the appropriate reader to interpret a literary work",
+        q_vi: "Theo Levinson, ai là người đọc thích hợp để giải thích một tác phẩm văn học?",
+        options: ["Knowledge of literary tradition", "Familiar with author's other works", "Knowledgeable about public persona of author", "All of the above."],
+        options_vi: ["Hiểu truyền thống văn học", "Quen thuộc các tác phẩm khác của tác giả", "Hiểu về hình tượng công chúng của tác giả", "Tất cả các ý trên"],
+        ans: 3 // D [cite: 155, 159]
+    },
+    {
+        id: 23,
+        q: "According to Marcilio Ficino, how do we perceive beauty",
+        q_vi: "Theo Marcilio Ficino, chúng ta cảm nhận vẻ đẹp như thế nào?",
+        options: ["Through perfect forms in things.", "Through a mental alignment with our innate ideas.", "Through the skill of the artist.", "Through divine inspiration"],
+        options_vi: ["Qua các hình thái hoàn hảo", "Qua sự sắp xếp tinh thần với ý tưởng bẩm sinh", "Qua kỹ năng nghệ sĩ", "Qua nguồn cảm hứng thần thánh"],
+        ans: 1 // B [cite: 160, 163]
+    },
+    {
+        id: 24,
+        q: "According to Margolis, what would happen if all the tokens of an artwork were destroyed",
+        q_vi: "Theo Margolis, điều gì xảy ra nếu tất cả các bản sao của tác phẩm bị phá hủy?",
+        options: ["The artwork still exists.", "Replaced by new artwork.", "The original artwork will cease to exist.", "Converted into different form"],
+        options_vi: ["Tác phẩm vẫn tồn tại", "Được thay thế", "Tác phẩm gốc sẽ không còn tồn tại", "Chuyển sang dạng khác"],
+        ans: 2 // C [cite: 167, 170]
+    },
+    {
+        id: 25,
+        q: "According to Monroe C. Beardsley, can a toaster be considered a work of art",
+        q_vi: "Theo Monroe C. Beardsley, một cái máy nướng bánh mì có thể được coi là tác phẩm nghệ thuật không?",
+        options: ["Yes, if designed by Bauhaus.", "Yes, if it is intended to satisfy aesthetic preferences.", "No, no aesthetic effect.", "No, not created by an artist."],
+        options_vi: ["Có, nếu được thiết kế bởi Bauhaus", "Có, nếu nhằm thỏa mãn sở thích thẩm mỹ", "Không, không có hiệu ứng thẩm mỹ", "Không, không do nghệ sĩ tạo ra"],
+        ans: 1 // B [cite: 176, 178]
+    },
+    {
+        id: 26,
+        q: "According to Novitz, what is necessary to understand a fictional work correctly",
+        q_vi: "Theo Novitz, cần làm gì để hiểu đúng một tác phẩm hư cấu?",
+        options: ["Believe in the story.", "Treat story as real.", "Interpret and treat the story as if it were real.", "Understand it is fictional."],
+        options_vi: ["Tin vào câu chuyện", "Coi như thật", "Giải thích và đối xử như thể nó là thật", "Ngầm hiểu nó là hư cấu"],
+        ans: 2 // C [cite: 181, 185]
+    },
+    {
+        id: 27,
+        q: "According to Paul Ziff, can a true definition of art be found",
+        q_vi: "Theo Paul Ziff, có thể tìm thấy định nghĩa thực sự của nghệ thuật không?",
+        options: ["Yes", "No.", "Not for sure.", "Not mentioned"],
+        options_vi: ["Có", "Không", "Không chắc chắn", "Không đề cập"],
+        ans: 1 // B [cite: 187, 189]
+    },
+    {
+        id: 28,
+        q: "According to R. G. Collingwood, what makes true art",
+        q_vi: "Theo R. G. Collingwood, điều gì tạo nên nghệ thuật thực thụ?",
+        options: ["Arouse emotions.", "Entertain.", "Showcase artist's skills", "To reflect reality honestly"],
+        options_vi: ["Khơi gợi cảm xúc", "Giải trí", "Thể hiện kỹ năng nghệ sĩ", "Phản ánh thực tế trung thực"],
+        ans: 2 // C [cite: 192, 195] (Trong PDF câu 28 đáp án C là kỹ năng)
+    },
+    {
+        id: 29,
+        q: "According to radical constructivism, when two people interpret the same work, will they create two different meanings",
+        q_vi: "Theo chủ nghĩa kiến tạo cực đoan, khi hai người giải thích cùng một tác phẩm, họ sẽ tạo ra hai ý nghĩa khác nhau?",
+        options: ["Same artwork.", "Two different artworks.", "No artwork.", "Destroy artwork."],
+        options_vi: ["Cùng 1 tác phẩm", "Hai tác phẩm khác nhau", "Không tác phẩm nào", "Phá hủy tác phẩm"],
+        ans: 1 // B [cite: 201, 204]
+    },
+    {
+        id: 30,
+        q: "According to Robert Stecker, what is the ultimate purpose of art",
+        q_vi: "Theo Robert Stecker, mục đích cuối cùng của nghệ thuật là gì?",
+        options: ["Purpose of art.", "Intrinsic value.", "The joy that art brings.", "Utilitarian value."],
+        options_vi: ["Mục đích nghệ thuật", "Giá trị nội tại", "Niềm vui mà nghệ thuật mang lại", "Giá trị thực dụng"],
+        ans: 2 // C [cite: 207, 211]
+    },
+    {
+        id: 31,
+        q: "According to Ronald W. Hepburn, why are philosophers indifferent to natural beauty",
+        q_vi: "Theo Ronald W. Hepburn, tại sao các nhà triết học thờ ơ với vẻ đẹp tự nhiên?",
+        options: ["Not important.", "Cannot be explained.", "Not as beautiful as art.", "Not suitable for aesthetic studies."],
+        options_vi: ["Không quan trọng", "Không thể giải thích", "Không đẹp bằng nghệ thuật", "Không phù hợp để nghiên cứu thẩm mỹ"],
+        ans: 3 // D [cite: 213, 218, 219] (PDF ghi B nhưng đáp án text là D)
+    },
+    {
+        id: 32,
+        q: "According to Shusterman, how can the suppression of bad art be justified",
+        q_vi: "Theo Shusterman, làm thế nào để biện minh cho việc đàn áp nghệ thuật tồi?",
+        options: ["Bad art harms society.", "Good art serves moral benefit.", "Good art will prevail.", "Bad art is waste of time."],
+        options_vi: ["Nghệ thuật tồi hại xã hội", "Nghệ thuật tốt phục vụ đạo đức", "Nghệ thuật tốt sẽ thắng", "Nghệ thuật tồi phí thời gian"],
+        ans: 1 // B [cite: 220, 222]
+    },
+    {
+        id: 33,
+        q: "According to Sibley, what is the relationship between non-aesthetic and aesthetic qualities",
+        q_vi: "Theo Sibley, mối quan hệ giữa các phẩm chất phi thẩm mỹ và thẩm mỹ là gì?",
+        options: ["Non-aesthetic determine aesthetic.", "No relation.", "Non-aesthetic influence but do not guarantee aesthetic.", "Non-aesthetic exclude aesthetic."],
+        options_vi: ["Phi thẩm mỹ quyết định thẩm mỹ", "Không quan hệ", "Phi thẩm mỹ ảnh hưởng nhưng không đảm bảo thẩm mỹ", "Phi thẩm mỹ loại trừ thẩm mỹ"],
+        ans: 2 // C [cite: 229, 236]
+    },
+    {
+        id: 34,
+        q: "According to Taylor, why is the portrayal of black characters as victims harmful",
+        q_vi: "Theo Taylor, tại sao việc khắc họa nhân vật da đen là nạn nhân lại có hại?",
+        options: ["Makes black people invisible.", "Reinforces stereotype of victims.", "Makes white people feel guilty.", "Makes black people feel inferior"],
+        options_vi: ["Làm người da đen vô hình", "Củng cố định kiến là nạn nhân", "Làm người da trắng tội lỗi", "Làm người da đen tự ti"],
+        ans: 1 // B [cite: 238, 241]
+    },
+    {
+        id: 35,
+        q: "According to anti-intentionalist (Wimsatt & Beardsley), which interpretation of Plan 9 is correct",
+        q_vi: "Theo quan điểm phản chủ định, cách giải thích nào về Plan 9 là đúng?",
+        options: ["Intended by author.", "Best fits the artwork.", "Agreed by critics.", "Makes film successful."],
+        options_vi: ["Do tác giả định trước", "Phù hợp nhất với tác phẩm", "Được giới phê bình đồng ý", "Làm phim thành công"],
+        ans: 1 // B [cite: 244, 245, 247]
+    },
+    {
+        id: 36,
+        q: "According to Tom Leddy, what roles do superficial qualities like tidiness play",
+        q_vi: "Theo Tom Leddy, những phẩm chất bề mặt như sự ngăn nắp đóng vai trò gì?",
+        options: ["Unimportant.", "Important for both art and non-art.", "Only for non-art.", "Only for art."],
+        options_vi: ["Không quan trọng", "Quan trọng cho cả nghệ thuật và phi nghệ thuật", "Chỉ cho phi nghệ thuật", "Chỉ cho nghệ thuật"],
+        ans: 1 // B [cite: 248, 253]
+    },
+    {
+        id: 37,
+        q: "According to Torquato Tasso, where does beauty of art originate",
+        q_vi: "Theo Torquato Tasso, vẻ đẹp nghệ thuật bắt nguồn từ đâu?",
+        options: ["Creative ability.", "Techniques and tools.", "Direct imitation of nature.", "Religious belief."],
+        options_vi: ["Khả năng sáng tạo", "Kỹ thuật và công cụ", "Mô phỏng trực tiếp tự nhiên", "Niềm tin tôn giáo"],
+        ans: 2 // C [cite: 256, 259]
+    },
+    {
+        id: 38,
+        q: "According to Virginia Woolf, what is necessary for a woman to write",
+        q_vi: "Theo Virginia Woolf, người phụ nữ cần gì để có thể viết?",
+        options: ["Natural talent.", "Formal education.", "Talent and education.", "Money, a room of one's own, and educational attainment."],
+        options_vi: ["Tài năng", "Giáo dục", "Cả hai", "Tiền bạc, phòng riêng và học vấn"],
+        ans: 3 // D [cite: 261, 265, 266]
+    },
+    {
+        id: 39,
+        q: "According to which view is the meaning of a work determined by",
+        q_vi: "Theo quan điểm nào thì ý nghĩa tác phẩm được quyết định bởi?",
+        options: ["Author's intention", "Content", "Reader", "All three factors above"],
+        options_vi: ["Ý định tác giả", "Nội dung", "Người đọc", "Cả ba yếu tố trên"],
+        ans: 3 // D [cite: 267, 272]
+    },
+    {
+        id: 40,
+        q: "Who argued that art is an 'open' concept",
+        q_vi: "Ai lập luận rằng nghệ thuật là một khái niệm 'mở'?",
+        options: ["Monroe Beardsley", "Morris Weitz", "R.G. Collingwood", "Arthur Danto"],
+        options_vi: ["Monroe Beardsley", "Morris Weitz", "R.G. Collingwood", "Arthur Danto"],
+        ans: 1 // B [cite: 277, 280]
+    },
+    {
+        id: 41,
+        q: "Arthur Danto argues that to perceive 'Fountain' as art needs",
+        q_vi: "Arthur Danto lập luận để coi 'Fountain' là nghệ thuật thì cần?",
+        options: ["Atmosphere of artistic theory", "Knowledge of art history", "Artworld", "All of the above"],
+        options_vi: ["Bầu không khí lý thuyết", "Kiến thức lịch sử nghệ thuật", "Thế giới nghệ thuật", "Tất cả các ý trên"],
+        ans: 3 // D [cite: 283, 288]
+    },
+    {
+        id: 42,
+        q: "Berys Gaut argues against a global theory of interpretation because",
+        q_vi: "Berys Gaut phản đối lý thuyết giải thích phổ quát vì?",
+        options: ["Intentionalist always correct.", "No consequences of intent.", "Authors can fail to achieve intended meaning.", "The text itself contributes to meaning."],
+        options_vi: ["Chủ định luôn đúng", "Không hệ quả", "Tác giả có thể thất bại khi truyền đạt ý nghĩa", "Bản thân văn bản góp phần tạo ý nghĩa"],
+        ans: 3 // D [cite: 289, 293]
+    },
+    {
+        id: 43,
+        q: "Relationship between moral value and aesthetic value according to Anderson and Dean",
+        q_vi: "Quan hệ giữa giá trị đạo đức và thẩm mỹ theo Anderson và Dean?",
+        options: ["One and the same.", "Unrelated.", "Moral more important.", "Aesthetic more important."],
+        options_vi: ["Là một", "Không liên quan", "Đạo đức quan trọng hơn", "Thẩm mỹ quan trọng hơn"],
+        ans: 1 // B [cite: 294, 296, 303]
+    },
+    {
+        id: 44,
+        q: "Hegel agrees with which of Kant's views on beauty",
+        q_vi: "Hegel đồng ý với quan điểm nào của Kant về cái đẹp?",
+        options: ["Nature more beautiful.", "Art beauty is product of intellect.", "Both possess beauty.", "Nature is external appearance"],
+        options_vi: ["Tự nhiên đẹp hơn", "Vẻ đẹp nghệ thuật là sản phẩm trí tuệ", "Cả hai đều đẹp", "Tự nhiên là vẻ ngoài"],
+        ans: 1 // B [cite: 304, 306]
+    },
+    {
+        id: 45,
+        q: "How can we evaluate a painting",
+        q_vi: "Làm thế nào chúng ta có thể đánh giá một bức tranh?",
+        options: ["Bland, boring.", "Dull.", "Whether it's beautiful or not.", "Drawn in black square."],
+        options_vi: ["Nhạt nhẽo", "Xỉn màu", "Đẹp hay không", "Vẽ hình vuông đen"],
+        ans: 2 // C [cite: 309, 312, 314]
+    },
+    {
+        id: 46,
+        q: "How does Aristotle view the role of artist in imitating reality",
+        q_vi: "Aristotle xem vai trò của nghệ sĩ trong việc mô phỏng thực tế như thế nào?",
+        options: ["Perfect replicas.", "Focus on negative.", "Improve reality with universals.", "Document history."],
+        options_vi: ["Bản sao hoàn hảo", "Tập trung cái xấu", "Cải thiện thực tế bằng cái phổ quát", "Ghi chép lịch sử"],
+        ans: 2 // C [cite: 315, 318]
+    },
+    {
+        id: 47,
+        q: "How does Levinson define a new work of art",
+        q_vi: "Levinson định nghĩa một tác phẩm nghệ thuật mới như thế nào?",
+        options: ["Exhibited features.", "Relation with organization.", "Relationship with pre-existing art.", "Experience of artwork"],
+        options_vi: ["Đặc điểm trưng bày", "Quan hệ tổ chức", "Quan hệ với nghệ thuật có trước", "Trải nghiệm tác phẩm"],
+        ans: 2 // C [cite: 320, 327]
+    },
+    {
+        id: 48,
+        q: "How is Tom Waits's music often described",
+        q_vi: "Âm nhạc của Tom Waits thường được mô tả như thế nào?",
+        options: ["Market-friendly", "Smooth", "Hard to listen and incomprehensible", "Either accessible or very difficult"],
+        options_vi: ["Dễ bán", "Mượt mà", "Khó nghe và khó hiểu", "Dễ tiếp cận hoặc rất khó"],
+        ans: 3 // D [cite: 329, 333, 341]
+    },
+    {
+        id: 49,
+        q: "How is Tom Waits's music perceived by critics",
+        q_vi: "Âm nhạc của Tom Waits được giới phê bình cảm nhận thế nào?",
+        options: ["Traditional styles", "Blues ballads", "Adventure/Halloween music, tradition + innovation", "Cult following only"],
+        options_vi: ["Phong cách truyền thống", "Nhạc Blues", "Nhạc phiêu lưu/Halloween, truyền thống + đổi mới", "Chỉ dành cho fan cuồng"],
+        ans: 2 // C [cite: 334, 338, 339, 342]
+    },
+    {
+        id: 50,
+        q: "Vietnamese aesthetic: Factor of subtlety and contrast in architecture",
+        q_vi: "Mỹ học Việt Nam: Yếu tố tinh tế và tương phản trong kiến trúc?",
+        options: ["Harmony", "Bright colors", "Richness", "Diversity"],
+        options_vi: ["Hài hòa", "Màu sáng", "Giàu có", "Đa dạng"],
+        ans: 0 // A [cite: 343, 344]
+    },
+    {
+        id: 51,
+        q: "Anti-intentionalist perspective: correct interpretation",
+        q_vi: "Quan điểm phản chủ định: Cách giải thích đúng là?",
+        options: ["Author's intent.", "No interpretation is correct.", "By critics.", "Best fits the artwork."],
+        options_vi: ["Ý định tác giả", "Không có cách nào đúng", "Của nhà phê bình", "Phù hợp nhất với tác phẩm"],
+        ans: 3 // D [cite: 348, 351, 357] (PDF ghi B nhưng đáp án text là D)
+    },
+    {
+        id: 52,
+        q: "Western painting: style characterized by non-representational",
+        q_vi: "Hội họa phương Tây: Phong cách đặc trưng bởi sự phi đại diện?",
+        options: ["Renaissance", "Baroque", "Realism", "Post-Impressionism"],
+        options_vi: ["Phục hưng", "Baroque", "Hiện thực", "Hậu ấn tượng"],
+        ans: 3 // D [cite: 358, 362]
+    },
+    {
+        id: 53,
+        q: "Traditional art of Vietnam: symbol of nobility and grandeur",
+        q_vi: "Nghệ thuật truyền thống Việt Nam: Biểu tượng của sự cao quý và hùng vĩ?",
+        options: ["Lotus flower", "Human figures", "Dragon", "Rice grains"],
+        options_vi: ["Hoa sen", "Hình người", "Rồng", "Hạt gạo"],
+        ans: 2 // C [cite: 363, 367]
+    },
+    {
+        id: 54,
+        q: "Vietnamese culture: concept of appreciation and cultivation of aesthetic",
+        q_vi: "Văn hóa Việt Nam: Khái niệm đề cao sự thưởng thức và tu dưỡng thẩm mỹ?",
+        options: ["Moral conduct", "Harmony", "Traditional motifs", "Natural beauty"],
+        options_vi: ["Đạo đức", "Hài hòa", "Họa tiết truyền thống", "Vẻ đẹp tự nhiên"],
+        ans: 1 // B [cite: 369, 371]
+    },
+    {
+        id: 55,
+        q: "Pythagoras believed beauty arose from",
+        q_vi: "Pythagoras tin rằng vẻ đẹp nảy sinh từ?",
+        options: ["Irregularity.", "Harmony, order, regularity.", "Emotions.", "Social factors."],
+        options_vi: ["Sự bất thường", "Hài hòa, trật tự, quy luật", "Cảm xúc", "Yếu tố xã hội"],
+        ans: 1 // B [cite: 374, 376]
+    },
+    {
+        id: 56,
+        q: "Since when has term 'Ars' been mentioned",
+        q_vi: "Thuật ngữ 'Ars' được nhắc đến từ khi nào?",
+        options: ["Ancient Greece", "Middle Ages", "Renaissance", "Enlightenment"],
+        options_vi: ["Hy Lạp cổ đại", "Trung cổ", "Phục hưng", "Khai sáng"],
+        ans: 1 // B [cite: 384, 386, 389]
+    },
+    {
+        id: 57,
+        q: "Last Leaf is song about death (Krausz's theory)",
+        q_vi: "Last Leaf là bài hát về cái chết (theo thuyết của Krausz)?",
+        options: ["True, adds meaning.", "False, changes meaning.", "Cannot be determined.", "Depends on context."],
+        options_vi: ["Đúng, thêm ý nghĩa", "Sai, đổi ý nghĩa", "Không thể xác định", "Tùy ngữ cảnh"],
+        ans: 2 // C [cite: 390, 393]
+    },
+    {
+        id: 58,
+        q: "Most important thing to experience art (Pettit)",
+        q_vi: "Điều quan trọng nhất để trải nghiệm nghệ thuật (Pettit)?",
+        options: ["Understanding author.", "Suitable conditions.", "Knowledge about art.", "Senses."],
+        options_vi: ["Hiểu tác giả", "Điều kiện phù hợp", "Kiến thức nghệ thuật", "Giác quan"],
+        ans: 1 // B [cite: 395, 397]
+    },
+    {
+        id: 59,
+        q: "Issues in aesthetic function theory (Beardsley/Hanfling)",
+        q_vi: "Vấn đề trong lý thuyết chức năng thẩm mỹ?",
+        options: ["Overlooks expressive aspect.", "Neglects function with non-art.", "Equates function with non-art.", "All of the above."],
+        options_vi: ["Bỏ qua biểu cảm", "Bỏ qua chức năng với phi nghệ thuật", "Đánh đồng với phi nghệ thuật", "Tất cả các ý trên"],
+        ans: 3 // D [cite: 400, 403]
+    },
+    {
+        id: 60,
+        q: "Unresolved issues in Clive Bell's Formalist Theory",
+        q_vi: "Vấn đề chưa giải quyết trong thuyết Hình thức của Clive Bell?",
+        options: ["Failure to explain form/emotion", "Art is form not content.", "Dismisses descriptive painting.", "All of the above."],
+        options_vi: ["Thất bại giải thích hình thức/cảm xúc", "Nghệ thuật là hình thức không phải nội dung", "Loại bỏ hội họa mô tả", "Tất cả các ý trên"],
+        ans: 3 // D [cite: 408, 412]
+    },
+    {
+        id: 61,
+        q: "What causes us to describe art with emotions",
+        q_vi: "Điều gì khiến chúng ta mô tả nghệ thuật bằng cảm xúc?",
+        options: ["Use language.", "Evoke emotions in viewers.", "Compare artworks.", "Analyze elements."],
+        options_vi: ["Dùng ngôn ngữ", "Khơi gợi cảm xúc người xem", "So sánh tác phẩm", "Phân tích yếu tố"],
+        ans: 1 // B [cite: 413, 414, 419]
+    },
+    {
+        id: 62,
+        q: "What did Marsilio Ficino do for Platonic thought",
+        q_vi: "Marsilio Ficino đã làm gì cho tư tưởng Plato?",
+        options: ["Criticized Plato.", "Translated Plato into spoken language.", "Developed original theories.", "Argued against Neoplatonist."],
+        options_vi: ["Chỉ trích Plato", "Dịch Plato sang ngôn ngữ nói", "Phát triển thuyết riêng", "Phản đối phái Tân Plato"],
+        ans: 1 // B [cite: 416, 420]
+    },
+    {
+        id: 63,
+        q: "What does Blobfish eat",
+        q_vi: "Cá Blobfish ăn gì?",
+        options: ["Algae", "Small fish", "Organic matter particles", "Aquatic plants"],
+        options_vi: ["Tảo", "Cá nhỏ", "Các hạt hữu cơ", "Thực vật thủy sinh"],
+        ans: 2 // C [cite: 423, 426, 431]
+    },
+    {
+        id: 64,
+        q: "Concept of wu wei (Daoist) implies",
+        q_vi: "Khái niệm 'Vô vi' (Đạo gia) ngụ ý?",
+        options: ["Harmony with society", "Freedom of thought", "Compliance with laws of nature", "Cultural advancement"],
+        options_vi: ["Hài hòa xã hội", "Tự do tư tưởng", "Tuân theo quy luật tự nhiên", "Tiến bộ văn hóa"],
+        ans: 2 // C [cite: 435, 439]
+    },
+    {
+        id: 65,
+        q: "Impact of feminist movement on artistic philosophy",
+        q_vi: "Tác động của phong trào nữ quyền đến triết học nghệ thuật?",
+        options: ["Contextualism.", "Art into societal context.", "Ethical/political roles.", "All of the above."],
+        options_vi: ["Chủ nghĩa ngữ cảnh", "Đưa nghệ thuật vào bối cảnh xã hội", "Vai trò đạo đức/chính trị", "Tất cả các ý trên"],
+        ans: 3 // D [cite: 441, 444]
+    },
+    {
+        id: 66,
+        q: "Advantage in Collingwood's artistic perspective",
+        q_vi: "Ưu điểm trong quan điểm nghệ thuật của Collingwood?",
+        options: ["Applied universally.", "Distinguishes artwork from art itself (spiritual).", "Entertainment art.", "Magic art."],
+        options_vi: ["Áp dụng phổ quát", "Phân biệt tác phẩm và bản thân nghệ thuật (tâm linh)", "Nghệ thuật giải trí", "Nghệ thuật ma thuật"],
+        ans: 0 // A [cite: 445, 446]
+    },
+    {
+        id: 67,
+        q: "Aristotle's disagreement with Plato regarding poetry",
+        q_vi: "Aristotle không đồng ý với Plato về thơ ca ở điểm nào?",
+        options: ["Reason over emotion.", "Poor representation.", "Poetry has a negative impact.", "Not uniquely human."],
+        options_vi: ["Lý trí hơn cảm xúc", "Đại diện kém", "Thơ ca có tác động tiêu cực", "Không chỉ ở con người"],
+        ans: 2 // C [cite: 451, 455]
+    },
+    {
+        id: 68,
+        q: "Leon Battista Alberti's view on beauty",
+        q_vi: "Quan điểm của Leon Battista Alberti về vẻ đẹp?",
+        options: ["Subjective.", "Based on innate sense/universal agreement.", "Acute sense of taste.", "Separate from moral."],
+        options_vi: ["Chủ quan", "Dựa trên giác quan bẩm sinh/đồng thuận phổ quát", "Vị giác nhạy bén", "Tách biệt đạo đức"],
+        ans: 1 // B [cite: 462, 464, 468]
+    },
+    {
+        id: 69,
+        q: "Characteristic of Tom Waits's albums",
+        q_vi: "Đặc điểm các album của Tom Waits?",
+        options: ["Mainstream appeal", "Smooth production", "Varied levels of accessibility", "Traditional structure"],
+        options_vi: ["Đại chúng", "Sản xuất mượt mà", "Nhiều mức độ tiếp cận", "Cấu trúc truyền thống"],
+        ans: 2 // C [cite: 469, 472]
+    },
+    {
+        id: 70,
+        q: "Aristotle's difference on beauty from predecessors",
+        q_vi: "Sự khác biệt của Aristotle về vẻ đẹp so với tiền bối?",
+        options: ["Objective qualities.", "Emphasizes moderation.", "Size and order.", "Rejects mathematics."],
+        options_vi: ["Phẩm chất khách quan", "Nhấn mạnh sự điều độ", "Kích thước và trật tự", "Từ bỏ toán học"],
+        ans: 1 // B [cite: 475, 478]
+    },
+    {
+        id: 71,
+        q: "Difference between Pythagoras and Gorgias on art impact",
+        q_vi: "Khác biệt giữa Pythagoras và Gorgias về tác động nghệ thuật?",
+        options: ["Positive vs Negative.", "Lasting vs Transient.", "Soul vs Emotions.", "Purifying vs Stimulating."],
+        options_vi: ["Tích cực vs Tiêu cực", "Lâu dài vs Tạm thời", "Linh hồn vs Cảm xúc", "Thanh lọc vs Kích thích"],
+        ans: 1 // B [cite: 481, 488]
+    },
+    {
+        id: 72,
+        q: "Purpose of 'Introduction Aesthetics... Brief History'",
+        q_vi: "Mục đích của 'Giới thiệu Mỹ học... Lịch sử tóm tắt'?",
+        options: ["Complete history.", "Highlighting central themes.", "Difference between terms.", "Analyzing contemporary art."],
+        options_vi: ["Lịch sử đầy đủ", "Làm nổi bật chủ đề chính", "Khác biệt thuật ngữ", "Phân tích nghệ thuật đương đại"],
+        ans: 1 // B [cite: 491, 493]
+    },
+    {
+        id: 73,
+        q: "Relationship between 'Aesthetics' and 'Philosophy of Art'",
+        q_vi: "Mối quan hệ giữa 'Mỹ học' và 'Triết học Nghệ thuật'?",
+        options: ["Completely different.", "Used interchangeably.", "Aesthetics is subfield of Art.", "Art is subfield of Aesthetics."],
+        options_vi: ["Khác biệt hoàn toàn", "Dùng thay thế nhau", "Mỹ học là nhánh của Triết học NT", "Triết học NT là nhánh của Mỹ học"],
+        ans: 1 // B [cite: 496, 499]
+    },
+    {
+        id: 74,
+        q: "Role of music according to Pythagoras",
+        q_vi: "Vai trò âm nhạc theo Pythagoras?",
+        options: ["Entertainment.", "Explore order and purify soul.", "Self-expression.", "Earn money."],
+        options_vi: ["Giải trí", "Khám phá trật tự và thanh lọc tâm hồn", "Tự biểu đạt", "Kiếm tiền"],
+        ans: 1 // B [cite: 508, 510]
+    },
+    {
+        id: 75,
+        q: "Discipline focus on Eastern aesthetic principles",
+        q_vi: "Ngành học tập trung vào các nguyên lý mỹ học phương Đông?",
+        options: ["Eastern Aesthetics", "Oriental Studies", "Asian Aesthetics", "Eastern Humanities"],
+        options_vi: ["Mỹ học phương Đông", "Nghiên cứu phương Đông", "Mỹ học châu Á", "Nhân văn phương Đông"],
+        ans: 0 // A [cite: 513, 515]
+    },
+    {
+        id: 76,
+        q: "Role of term 'Fine Art' in 18th century",
+        q_vi: "Vai trò thuật ngữ 'Nghệ thuật đẹp' thế kỷ 18?",
+        options: ["Definition of art", "Specificity of art", "Distinguishing art from other skill areas", "Capital 'A' Arts"],
+        options_vi: ["Định nghĩa nghệ thuật", "Tính đặc thù", "Phân biệt nghệ thuật với kỹ năng khác", "Nghệ thuật chữ A viết hoa"],
+        ans: 2 // C [cite: 519, 522]
+    },
+    {
+        id: 77,
+        q: "What sparked interest in natural aesthetics in philosophy",
+        q_vi: "Điều gì khơi dậy sự quan tâm đến mỹ học tự nhiên trong triết học?",
+        options: ["R. W. Hepburn's article.", "Rise of fine arts.", "Kant's prioritization.", "Hegel's reversal."],
+        options_vi: ["Bài viết của Hepburn", "Sự trỗi dậy nghệ thuật đẹp", "Sự ưu tiên của Kant", "Sự đảo ngược của Hegel"],
+        ans: 0 // A [cite: 524, 525]
+    },
+    {
+        id: 78,
+        q: "Which approach does Berys Gaut advocate",
+        q_vi: "Berys Gaut ủng hộ phương pháp nào?",
+        options: ["Intentionalism", "Anti-intentionalism", "Hypothetical intentionalism", "Reader-response"],
+        options_vi: ["Chủ định", "Phản chủ định", "Chủ định giả định", "Phản hồi người đọc"],
+        ans: 2 // C [cite: 534, 538]
+    },
+    {
+        id: 79,
+        q: "Which approach to meaning does Jerrold Levinson advocate",
+        q_vi: "Jerrold Levinson ủng hộ cách tiếp cận ý nghĩa nào?",
+        options: ["Word-sequence", "Utterer's", "Author's intention", "Utterance meaning"],
+        options_vi: ["Chuỗi từ", "Người nói", "Ý định tác giả", "Ý nghĩa phát ngôn"],
+        ans: 3 // D [cite: 540, 545]
+    },
+    {
+        id: 80,
+        q: "Which book is authored by Clive Bell",
+        q_vi: "Cuốn sách nào của Clive Bell?",
+        options: ["Role of Theory", "Principles of Art", "Art", "Institutional Theory"],
+        options_vi: ["Vai trò lý thuyết", "Nguyên lý NT", "Art (Nghệ thuật)", "Thuyết định chế"],
+        ans: 2 // C [cite: 546, 549]
+    },
+    {
+        id: 81,
+        q: "Film Carroll uses for subversive filmmaking",
+        q_vi: "Phim Carroll dùng để thảo luận về làm phim lật đổ?",
+        options: ["Plan 9 From Outer Space", "Night of Living Dead", "Day Earth Stood Still", "War of Worlds"],
+        options_vi: ["Plan 9 From Outer Space", "Đêm của thây ma", "Ngày trái đất đứng yên", "Chiến tranh thế giới"],
+        ans: 0 // A [cite: 552, 554]
+    },
+    {
+        id: 82,
+        q: "Incorrect information about Black Square (1915)",
+        q_vi: "Thông tin sai về bức Black Square (1915)?",
+        options: ["By Kasimir Malevich.", "Futurism.", "Suprematism.", "Exhibited in 1915."],
+        options_vi: ["Của Malevich", "Chủ nghĩa Vị lai", "Chủ nghĩa Tối thượng", "Triển lãm năm 1915"],
+        ans: 1 // B [cite: 558, 559, 565]
+    },
+    {
+        id: 83,
+        q: "Which definition is not by George Dickie",
+        q_vi: "Định nghĩa nào không phải của George Dickie?",
+        options: ["Artist: participates in making art.", "Work of art: artifact for artworld.", "Public: prepared to understand.", "Work of art: creative arrangement to convey aesthetic object."],
+        options_vi: ["Nghệ sĩ: tham gia tạo nghệ thuật", "Tác phẩm: vật phẩm cho thế giới NT", "Công chúng: sẵn sàng thấu hiểu", "Tác phẩm: sắp xếp sáng tạo truyền tải đối tượng thẩm mỹ"],
+        ans: 3 // D [cite: 568, 572, 580]
+    },
+    {
+        id: 84,
+        q: "Painting method of Chinese painting (6 methods/24 techniques)",
+        q_vi: "Phương pháp vẽ tranh Trung Quốc (6 phép/24 kỹ thuật)?",
+        options: ["Ink-wash", "Painting method", "Six Principles of Chinese painting", "Eastern Painting"],
+        options_vi: ["Tranh thủy mặc", "Phương pháp vẽ", "Lục pháp hội họa Trung Hoa", "Hội họa phương Đông"],
+        ans: 2 // C [cite: 573, 576, 581]
+    },
+    {
+        id: 85,
+        q: "System influenced aesthetic theory in traditional Chinese art",
+        q_vi: "Hệ thống ảnh hưởng mỹ học Trung Hoa truyền thống?",
+        options: ["Confucianism", "Daoism", "Buddhism", "Buddhism, Daoism and Confucianism"],
+        options_vi: ["Nho giáo", "Đạo giáo", "Phật giáo", "Phật - Đạo - Nho"],
+        ans: 3 // D [cite: 578, 582, 589]
+    },
+    {
+        id: 86,
+        q: "Correct about Marcel Duchamp's Fountain",
+        q_vi: "Đúng về tác phẩm Fountain của Duchamp?",
+        options: ["Exhibited in 1917.", "Most famous artwork of 20th century.", "First Readymade.", "Rejected by Society in 1917."],
+        options_vi: ["Triển lãm 1917", "Nổi tiếng nhất TK 20", "Readymade đầu tiên", "Bị từ chối năm 1917"],
+        ans: 1 // B [cite: 590, 592]
+    },
+    {
+        id: 87,
+        q: "Term denotes value judgment in assessing artworks",
+        q_vi: "Thuật ngữ biểu thị sự phán xét giá trị?",
+        options: ["Elegant", "Black", "Square", "Imposing"],
+        options_vi: ["Thanh lịch", "Đen", "Vuông", "Uy nghi"],
+        ans: 0 // A [cite: 595, 597]
+    },
+    {
+        id: 88,
+        q: "Term refers to Eastern harmonious landscapes (rocks/water/plants)",
+        q_vi: "Thuật ngữ về cảnh quan hài hòa phương Đông (đá/nước/cây)?",
+        options: ["Bonsai", "Ikebana", "Zen Garden", "Koi Pond"],
+        options_vi: ["Bonsai", "Ikebana", "Vườn Thiền", "Hồ cá Koi"],
+        ans: 2 // C [cite: 601, 604]
+    },
+    {
+        id: 89,
+        q: "Theory Berys Gaut challenges in 'Patchwork Theory'",
+        q_vi: "Lý thuyết Berys Gaut thách thức trong 'Patchwork Theory'?",
+        options: ["Global theory of interpretation", "Intentionalist", "Anti-intentionalist", "Hypothetical intentionalist"],
+        options_vi: ["Lý thuyết giải thích phổ quát", "Chủ định", "Phản chủ định", "Chủ định giả định"],
+        ans: 0 // A [cite: 612, 614]
+    },
+    {
+        id: 90,
+        q: "Who: Evaluate work rely on relationship to previous ones",
+        q_vi: "Ai: Đánh giá tác phẩm dựa trên quan hệ với cái trước đó?",
+        options: ["Jerrold Levinson", "Aristotle", "Collingwood", "George Schlesinger"],
+        options_vi: ["Jerrold Levinson", "Aristotle", "Collingwood", "George Schlesinger"],
+        ans: 0 // A [cite: 618, 620]
+    },
+    {
+        id: 91,
+        q: "Who: Artworks depend on preexisting art",
+        q_vi: "Ai: Tác phẩm nghệ thuật phụ thuộc vào nghệ thuật có trước?",
+        options: ["Jerrold Levinson", "R.G. Collingwood", "George Dickie", "Morris Weitz"],
+        options_vi: ["Jerrold Levinson", "R.G. Collingwood", "George Dickie", "Morris Weitz"],
+        ans: 0 // A [cite: 624]
+    },
+    {
+        id: 92,
+        q: "Who: Defining art is fruitless as it changes with revolutions",
+        q_vi: "Ai: Định nghĩa NT là vô ích vì nó thay đổi theo cách mạng?",
+        options: ["Oswald Hanfling", "R.G. Collingwood", "Paul Ziff", "Clive Bell"],
+        options_vi: ["Oswald Hanfling", "R.G. Collingwood", "Paul Ziff", "Clive Bell"],
+        ans: 2 // C [cite: 626, 635]
+    },
+    {
+        id: 93,
+        q: "Who is considered the first to aim at defining Art",
+        q_vi: "Ai được coi là người đầu tiên đặt mục tiêu định nghĩa Nghệ thuật?",
+        options: ["Aristotle", "Plato", "I. Kant", "St. Augustine"],
+        options_vi: ["Aristotle", "Plato", "I. Kant", "St. Augustine"],
+        ans: 1 // B [cite: 637, 639]
+    },
+    {
+        id: 94,
+        q: "Author of Six Principles of Chinese painting",
+        q_vi: "Tác giả của Lục pháp hội họa Trung Hoa?",
+        options: ["Xie He", "William Acker", "Alexander C. Soper", "Nam Te"],
+        options_vi: ["Tạ Hách (Xie He)", "William Acker", "Alexander C. Soper", "Nam Te"],
+        ans: 0 // A [cite: 642, 647]
+    },
+    {
+        id: 95,
+        q: "Who: Artwork created for aesthetic pleasure satisfaction",
+        q_vi: "Ai: Tác phẩm tạo ra để thỏa mãn niềm vui thẩm mỹ?",
+        options: ["Monroe Beardsley", "Oswald Hanfling", "George Schlesinger", "Richard Lind"],
+        options_vi: ["Monroe Beardsley", "Oswald Hanfling", "George Schlesinger", "Richard Lind"],
+        ans: 0 // A [cite: 648, 650]
+    },
+    {
+        id: 96,
+        q: "Who was first to distinguish artworks from handicrafts",
+        q_vi: "Ai đầu tiên phân biệt tác phẩm nghệ thuật và thủ công mỹ nghệ?",
+        options: ["I. Kant", "R.G. Collingwood", "Clive Bell", "Monroe Beardsley"],
+        options_vi: ["I. Kant", "R.G. Collingwood", "Clive Bell", "Monroe Beardsley"],
+        ans: 1 // B [cite: 654, 657, 662]
+    },
+    {
+        id: 97,
+        q: "Why Benois described Black Square as 'aloof', 'arrogant'",
+        q_vi: "Tại sao Benois gọi Black Square là 'kiêu ngạo', 'phô trương'?",
+        options: ["Just a black square.", "Representative of Suprematism.", "Placement in exhibition hall.", "Significant for innovation."],
+        options_vi: ["Chỉ là hình vuông đen", "Đại diện chủ nghĩa Tối thượng", "Vị trí đặt trong triển lãm", "Quan trọng cho sự đổi mới"],
+        ans: 2 // C [cite: 666, 669]
+    },
+    {
+        id: 98,
+        q: "Why ontological model of natural kinds not apply to art",
+        q_vi: "Tại sao mô hình bản thể học tự nhiên không áp dụng cho NT?",
+        options: ["Lack essential nature.", "Always changing.", "Created by humans.", "Composition exam."],
+        options_vi: ["Thiếu bản chất thiết yếu", "Luôn thay đổi", "Do con người tạo ra", "Thành phần kiểm tra"],
+        ans: 2 // C [cite: 670, 672]
+    },
+    {
+        id: 99,
+        q: "Why movie The Exorcist is considered scary",
+        q_vi: "Tại sao phim The Exorcist được coi là đáng sợ?",
+        options: ["True story.", "Evokes primal human fears.", "Special effects.", "Frightening location."],
+        options_vi: ["Chuyện thật", "Khơi gợi nỗi sợ nguyên thủy", "Hiệu ứng đặc biệt", "Địa điểm đáng sợ"],
+        ans: 1 // B [cite: 674, 676, 679]
+    },
+    {
+        id: 100,
+        q: "According to Margolis, what happen if tokens destroyed (Repeat)",
+        q_vi: "Theo Margolis, điều gì xảy ra nếu các bản sao bị phá hủy? (Lặp lại)",
+        options: ["Still exist.", "Replaced.", "Cease to exist.", "Converted."],
+        options_vi: ["Vẫn tồn tại", "Được thay thế", "Ngừng tồn tại", "Chuyển đổi"],
+        ans: 2 // C [cite: 680, 684]
+    },
+    {
+        id: 101,
+        q: "Who first distinguish 'artworks' from 'handicrafts' (Repeat)",
+        q_vi: "Ai đầu tiên phân biệt 'tác phẩm NT' và 'thủ công'? (Lặp lại)",
+        options: ["I. Kant", "R.G. Collingwood.", "Clive Bell", "Monroe Beardsley"],
+        options_vi: ["I. Kant", "R.G. Collingwood", "Clive Bell", "Monroe Beardsley"],
+        ans: 1 // B [cite: 693, 695]
+    },
+    {
+        id: 102,
+        q: "Tom Waits's voice developed (Repeat)",
+        q_vi: "Giọng Tom Waits phát triển thế nào? (Lặp lại)",
+        options: ["Training.", "Bars.", "Bourbon/Smokehouse/Ran over by car.", "Natural talent."],
+        options_vi: ["Đào tạo", "Quán bar", "Rượu/Xông khói/Xe cán", "Tài năng"],
+        ans: 2 // C [cite: 699, 704]
+    },
+    {
+        id: 103,
+        q: "Meaning determined by (Repeat)",
+        q_vi: "Ý nghĩa được quyết định bởi? (Lặp lại)",
+        options: ["Author", "Content", "Reader", "All three factors above"],
+        options_vi: ["Tác giả", "Nội dung", "Người đọc", "Cả ba"],
+        ans: 3 // D [cite: 707, 712]
+    },
+    {
+        id: 104,
+        q: "Renewed interest in natural aesthetics (Repeat)",
+        q_vi: "Khơi dậy quan tâm mỹ học tự nhiên? (Lặp lại)",
+        options: ["Hepburn's article.", "Fine arts.", "Kant's priority.", "Hegel's reversal."],
+        options_vi: ["Bài báo của Hepburn", "Nghệ thuật đẹp", "Ưu tiên của Kant", "Đảo ngược của Hegel"],
+        ans: 0 // A [cite: 713, 715]
+    },
+    {
+        id: 105,
+        q: "Creativity in terms of futures thinking",
+        q_vi: "Sáng tạo trong tư duy tương lai là gì?",
+        options: ["Transcend traditional ideas, invent new possibilities.", "Anticipate hard to see possibilities.", "Accept things can be different.", "Awareness of hopes/fears."],
+        options_vi: ["Vượt ý tưởng truyền thống, tạo khả năng mới", "Dự đoán khả năng khó thấy", "Chấp nhận sự khác biệt", "Nhận thức hy vọng/nỗi sợ"],
+        ans: 0 // A [cite: 724, 725, 733]
+    },
+    {
+        id: 106,
+        q: "Techniques help overcome neurological obstacles to future thinking",
+        q_vi: "Kỹ thuật vượt rào cản thần kinh để tư duy tương lai?",
+        options: ["Mindfulness meditation", "Ignoring possibilities", "Catastrophizing", "Present pleasures"],
+        options_vi: ["Thiền chánh niệm", "Phớt lờ khả năng", "Thảm kịch hóa", "Vui thú hiện tại"],
+        ans: 0 // A [cite: 734, 739]
+    },
+    {
+        id: 107,
+        q: "Description does not convey evaluation when",
+        q_vi: "Mô tả không mang tính đánh giá khi?",
+        options: ["Emphasizes emotions.", "Refers to form/color without value comment.", "Uses evaluative terms.", "Personal opinion."],
+        options_vi: ["Nhấn mạnh cảm xúc", "Nhắc đến hình dáng/màu sắc không bình phẩm", "Dùng từ đánh giá", "Ý kiến cá nhân"],
+        ans: 1 // B [cite: 743, 745]
+    },
+    {
+        id: 108,
+        q: "Who: Artworks depend on preexisting art (Repeat)",
+        q_vi: "Ai: Tác phẩm NT phụ thuộc NT có trước? (Lặp lại)",
+        options: ["Jerrold Levinson", "R.G. Collingwood", "George Dickie", "Morris Weitz"],
+        options_vi: ["Jerrold Levinson", "R.G. Collingwood", "George Dickie", "Morris Weitz"],
+        ans: 0 // A [cite: 749, 750]
+    },
+    {
+        id: 109,
+        q: "Champa formed on development of ... culture",
+        q_vi: "Champa hình thành trên cơ sở văn hóa nào?",
+        options: ["Oc Eo", "Phu Nam", "Sa Huynh", "Dong Son"],
+        options_vi: ["Óc Eo", "Phù Nam", "Sa Huỳnh", "Đông Sơn"],
+        ans: 2 // C [cite: 754, 762]
+    },
+    {
+        id: 110,
+        q: "Mr Blobby depth (Repeat)",
+        q_vi: "Độ sâu của Mr Blobby? (Lặp lại)",
+        options: ["10m", "100m", "1,000m", "10,000m"],
+        options_vi: ["10m", "100m", "1,000m", "10,000m"],
+        ans: 2 // C [cite: 764, 768]
+    },
+    {
+        id: 111,
+        q: "Mr Blobby title in 2013 (Repeat)",
+        q_vi: "Danh hiệu Mr Blobby 2013? (Lặp lại)",
+        options: ["Most beautiful", "The best at being ugly.", "Intelligent", "Fiercest"],
+        options_vi: ["Đẹp nhất", "Xấu nhất", "Thông minh", "Hung dữ"],
+        ans: 1 // B [cite: 770, 773]
+    },
+    {
+        id: 112,
+        q: "Appropriate reader to interpret (Repeat)",
+        q_vi: "Người đọc thích hợp để giải thích? (Lặp lại)",
+        options: ["Tradition", "Other works", "Public persona", "All of the above."],
+        options_vi: ["Truyền thống", "Tác phẩm khác", "Hình tượng công chúng", "Tất cả"],
+        ans: 3 // D [cite: 776, 781]
+    },
+    {
+        id: 113,
+        q: "Last Leaf song about death (Repeat)",
+        q_vi: "Bài Last Leaf về cái chết? (Lặp lại)",
+        options: ["True", "False", "Cannot determine", "Depends on context."],
+        options_vi: ["Đúng", "Sai", "Không xác định", "Tùy bối cảnh"],
+        ans: 3 // D [cite: 782, 789]
+    },
+    {
+        id: 114,
+        q: "The Exorcist scary (Repeat)",
+        q_vi: "Phim The Exorcist đáng sợ? (Lặp lại)",
+        options: ["True story.", "Evokes primal human fears.", "Special effects.", "Location."],
+        options_vi: ["Chuyện thật", "Nỗi sợ nguyên thủy", "Hiệu ứng", "Địa điểm"],
+        ans: 1 // B [cite: 790, 793]
+    },
+    {
+        id: 115,
+        q: "Importance of reading future forecasts",
+        q_vi: "Tầm quan trọng của việc đọc dự báo tương lai?",
+        options: ["To anticipate future events and trends", "Rely solely on predictions", "Learn about past", "Ignore trends"],
+        options_vi: ["Dự đoán sự kiện và xu hướng", "Chỉ dựa vào dự báo", "Học về quá khứ", "Phớt lờ xu hướng"],
+        ans: 0 // A [cite: 796, 797]
+    }
+];
+
+function loadQuiz() {
+    const box = document.getElementById('quiz-box');
+    data.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.innerHTML = `
+            <span class="q-num">Câu ${item.id}</span>
+            <div class="q-text">${item.q}</div>
+            <div class="q-trans">${item.q_vi}</div>
+            <div class="options" id="opt-box-${idx}">
+                ${item.options.map((o, i) => `
+                    <div class="opt" onclick="check(${idx}, ${i}, ${item.ans})">
+                        <strong>${String.fromCharCode(65+i)}.</strong> ${o}
+                        <span class="opt-trans">${item.options_vi[i]}</span>
+                    </div>
+                `).join('')}
+            </div>
+            <div id="status-${idx}" class="status-tag"></div>
+        `;
+        box.appendChild(card);
+    });
+}
+
+function check(qIdx, selected, correct) {
+    const parent = document.getElementById(`opt-box-${qIdx}`);
+    const status = document.getElementById(`status-${qIdx}`);
+    const options = parent.children;
+    
+    // Xóa kết quả cũ
+    for(let opt of options) {
+        opt.classList.remove('correct', 'incorrect');
+    }
+
+    if(selected === correct) {
+        options[selected].classList.add('correct');
+        status.innerHTML = "Đúng rồi!";
+        status.style.color = "green";
+    } else {
+        options[selected].classList.add('incorrect');
+        options[correct].classList.add('correct');
+        status.innerHTML = "Sai rồi!";
+        status.style.color = "red";
+    }
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
